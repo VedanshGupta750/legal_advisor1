@@ -23,3 +23,15 @@ class ReviseAnswer(AnswerQuestion):
     references: List[str] = Field(
         description="Citations motivating your updated answer."
     )
+
+from typing import TypedDict, List, Annotated
+from langchain_core.messages import BaseMessage
+from langgraph.graph import add_messages
+
+class GraphState(TypedDict):
+    messages: Annotated[List[BaseMessage], add_messages]
+    search_queries: List[str]
+    answer: str
+    references: List[str]
+    reflection_missing: str
+    reflection_superfluous: str
